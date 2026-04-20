@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SW 공학 중간고사 만점 대비서</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        :root {
+            --primary: #0f172a;
+            --accent: #3b82f6;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --gray-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body {
+            margin: 0;
+            font-family: 'Pretendard', sans-serif;
+            color: var(--text-main);
+            background-color: var(--gray-bg);
+            display: flex;
+            line-height: 1.7;
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: 300px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            background: var(--primary);
+            color: white;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+        }
+        .nav-header { font-size: 1.5rem; font-weight: 800; margin-bottom: 2rem; color: var(--accent); border-bottom: 1px solid #334155; padding-bottom: 1rem; }
+        .nav-list { list-style: none; padding: 0; }
+        .nav-item { margin-bottom: 0.75rem; }
+        .nav-link {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: block;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        .nav-link:hover { background: #1e293b; color: white; }
+        .nav-link.active { background: var(--accent); color: white; font-weight: 600; }
+        .nav-special { background: rgba(59, 130, 246, 0.1); border: 1px solid var(--accent); color: var(--accent) !important; }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 4rem 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header { margin-bottom: 5rem; text-align: left; }
+        h1 { font-size: 3rem; font-weight: 900; letter-spacing: -0.05em; margin-bottom: 1rem; }
+        .subtitle { font-size: 1.25rem; color: var(--text-muted); }
+
+        /* Section Styling */
+        section { margin-bottom: 6rem; scroll-margin-top: 2rem; }
+        .section-header { font-size: 2rem; font-weight: 800; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem; }
+        .section-header::before { content: ''; width: 8px; height: 32px; background: var(--accent); border-radius: 4px; }
+
+        /* Card & Content Elements */
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; margin-bottom: 2rem; shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .card-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; color: var(--primary); }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+        /* Callouts */
+        .callout { padding: 1.25rem; border-radius: 12px; margin: 1.5rem 0; border-left: 5px solid; }
+        .callout.tip { background: #fffbeb; border-color: var(--warning); color: #92400e; }
+        .callout.danger { background: #fef2f2; border-color: var(--danger); color: #991b1b; }
+        .callout.info { background: #eff6ff; border-color: var(--accent); color: #1e40af; }
+
+        /* Tables */
+        .table-container { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 1.5rem 0; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th { background: #f1f5f9; padding: 1rem; font-weight: 700; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border); }
+        td { padding: 1rem; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+        tr:last-child td { border-bottom: none; }
+
+        /* Diagram Box */
+        .diagram-box { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; margin: 2rem 0; display: flex; flex-direction: column; align-items: center; }
+        .diagram-caption { margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted); text-align: center; max-width: 80%; }
+
+        /* Formula */
+        .formula-box { background: var(--primary); color: white; padding: 1.5rem; border-radius: 12px; text-align: center; font-family: 'Fira Code', monospace; margin: 1.5rem 0; font-size: 1.1rem; }
+        .formula-box span { color: var(--warning); font-weight: bold; }
+
+        footer { margin-top: 8rem; padding: 4rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            nav { width: 100%; height: auto; position: static; }
+            main { padding: 2rem 1rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-header">SW Engineering</div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="#ch0" class="nav-link nav-special">🎯 심화 포인트 & 공식</a></li>
+            <li class="nav-item"><a href="#ch1" class="nav-link">01. 소프트웨어 공학 소개</a></li>
+            <li class="nav-item"><a href="#ch2" class="nav-link">02. 프로세스와 방법론</a></li>
+            <li class="nav-item"><a href="#ch3" class="nav-link">03. 프로젝트 관리 및 계획</a></li>
+            <li class="nav-item"><a href="#ch4" class="nav-link">04. 요구사항 분석</a></li>
+            <li class="nav-item"><a href="#ch5" class="nav-link">05. 요구 모델링 (UML)</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <h1>SW 공학 중간고사 정리</h1>
+            <p class="subtitle">2026 1학기 | <strong>Junseung</strong> 전용 학습 가이드</p>
+        </header>
+
+        <!-- Chapter 0: Deep Dive -->
+        <section id="ch0">
+            <h2 class="section-header">🎯 심화 포인트 & 공식 요약</h2>
+            <div class="card" style="border-top: 4px solid var(--accent);">
+                <div class="card-title">📐 비용 및 가치 산정 공식</div>
+                <div class="formula-box">
+                    ROI(투자 회수율) = (<span>이익</span> / <span>투자 비용</span>) &times; 100
+                </div>
+                <div class="formula-box">
+                    COCOMO 노력(PM) = <span>A</span> &times; (<span>KDSI</span>)<sup><span>B</span></sup> &times; <span>M</span>
+                </div>
+                <div class="formula-box">
+                    PERT 소요 기간 = (<span>최관</span> + 4&times;<span>최최</span> + <span>최비</span>) / 6
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">*최관: 최관측치, 최최: 최최대기대치, 최비: 최비관측치</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">✔️ SRS(요구 명세서) 6대 조건</div>
+                    <ul>
+                        <li><strong>원자적(Atomic)</strong>: 단일 요구사항 기술</li>
+                        <li><strong>완전성(Complete)</strong>: 누락된 요구 없음</li>
+                        <li><strong>일관성(Consistent)</strong>: 충돌하는 요구 없음</li>
+                        <li><strong>비모호성(Unambiguous)</strong>: 한 가지 해석만 가능</li>
+                        <li><strong>추적성(Traceable)</strong>: 요구의 출처와 구현 확인 가능</li>
+                        <li><strong>테스트 가능성(Verifiable)</strong>: 검증 가능</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-title">🏗️ 소프트웨어의 4대 특성</div>
+                    <ul>
+                        <li><strong>복잡성</strong>: 정형 구조가 없고 비선형적</li>
+                        <li><strong>순응성</strong>: 환경 변화에 맞추어 변경</li>
+                        <li><strong>변경성</strong>: 개발 후에도 수시로 변경</li>
+                        <li><strong>비가시성</strong>: 구조가 코드 안에 숨어 있음</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 01 -->
+        <section id="ch1">
+            <h2 class="section-header">01. 소프트웨어 공학 소개</h2>
+            <div class="card">
+                <div class="card-title">💡 소프트웨어 개발의 본질</div>
+                <p>소프트웨어는 프로그램뿐만 아니라 <strong>개발, 운용, 보수에 필요한 모든 정보(문서, 데이터 등)</strong>를 포함합니다.</p>
+                <div class="table-container">
+                    <table>
+                        <tr>
+                            <th>구분</th>
+                            <th>프로그래머</th>
+                            <th>소프트웨어 엔지니어</th>
+                        </tr>
+                        <tr>
+                            <td>관점</td>
+                            <td>개별 컴포넌트 코딩</td>
+                            <td>SW 개발 전체 라이프사이클</td>
+                        </tr>
+                        <tr>
+                            <td>스킬</td>
+                            <td>언어, 알고리즘, 자료구조</td>
+                            <td>엔지니어링 원리, 팀 협업, 타당성</td>
+                        </tr>
+                        <tr>
+                            <td>방식</td>
+                            <td>해보고 부딪혀 보기</td>
+                            <td>최적의 원리 공부 후 적용</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="callout danger">
+                <strong>소프트웨어 위기(Software Crisis)</strong>: 요구사항의 복잡도와 수요는 급증하는데, 인력과 도구가 이를 따라가지 못해 품질 저하와 비용 초과가 발생하는 현상. 이를 극복하기 위해 '공학적 접근(공정, 도구, 방법론)'이 도입됨.
+            </div>
+        </section>
+
+        <!-- Chapter 02 -->
+        <section id="ch2">
+            <h2 class="section-header">02. 프로세스와 방법론</h2>
+            <h3 class="sub-title">1. 프로세스 모델 시각화</h3>
+            <div class="diagram-box">
+                <svg width="600" height="200" viewBox="0 0 600 200">
+                    <!-- Waterfall -->
+                    <rect x="20" y="40" width="80" height="40" rx="8" fill="#3b82f6" />
+                    <text x="60" y="65" fill="white" font-size="12" text-anchor="middle" font-weight="bold">요구분석</text>
+                    <path d="M 100 60 L 120 60 L 120 90" stroke="#cbd5e1" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                    
+                    <rect x="80" y="90" width="80" height="40" rx="8" fill="#2563eb" />
+                    <text x="120" y="115" fill="white" font-size="12" text-anchor="middle" font-weight="bold">설계</text>
+                    <path d="M 160 110 L 180 110 L 180 140" stroke="#cbd5e1" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+                    <rect x="140" y="140" width="80" height="40" rx="8" fill="#1d4ed8" />
+                    <text x="180" y="165" fill="white" font-size="12" text-anchor="middle" font-weight="bold">구현</text>
+                    
+                    <!-- Spiral Icon -->
+                    <path d="M 450 100 Q 480 60, 510 100 T 450 140 T 390 100 T 450 60 T 540 100 T 450 170" stroke="#ef4444" stroke-width="3" fill="none"/>
+                    <circle cx="450" cy="100" r="4" fill="#1e293b"/>
+                    <text x="450" y="30" fill="#1e293b" font-size="14" text-anchor="middle" font-weight="bold">나선형 (Spiral) - 위험 분석 중심</text>
+                    
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#cbd5e1"/>
+                        </marker>
+                    </defs>
+                </svg>
+                <div class="diagram-caption"><strong>폭포수 모델</strong>은 선형 순차적으로 관리하기 편하지만 요구사항 변경에 취약함. <strong>나선형 모델</strong>은 위험 분석을 통해 대규모 시스템의 리스크를 관리함.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🏗️ Unified Process (UP) & Agile</div>
+                <ul>
+                    <li><strong>UP의 4단계</strong>: 도입(Inception) - 정련(Elaboration) - 구축(Construction) - 전환(Transition)</li>
+                    <li><strong>Scrum(스크럼)</strong>: 2~4주의 <strong>스프린트</strong> 반복. 프로덕트 오너, 스크럼 마스터, 개발팀 역할 분담.</li>
+                    <li><strong>XP(익스트림 프로그래밍)</strong>: TDD, 페어 프로그래밍, 지속적 통합(CI), 소규모 릴리즈 강조.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Chapter 03 -->
+        <section id="ch3">
+            <h2 class="section-header">03. 프로젝트 관리 및 계획</h2>
+            
+            <h3 class="sub-title">1. 일정 관리 (CPM 네트워크 분석)</h3>
+            <div class="diagram-box">
+                <svg width="600" height="150" viewBox="0 0 600 150">
+                    <circle cx="50" cy="75" r="20" fill="#0f172a"/>
+                    <text x="50" y="80" fill="white" font-size="12" text-anchor="middle">S</text>
+                    
+                    <circle cx="180" cy="40" r="20" fill="#3b82f6"/>
+                    <text x="180" y="45" fill="white" font-size="12" text-anchor="middle">A(5)</text>
+                    
+                    <circle cx="180" cy="110" r="20" fill="#ef4444"/>
+                    <text x="180" y="115" fill="white" font-size="12" text-anchor="middle">B(10)</text>
+
+                    <circle cx="350" cy="75" r="20" fill="#ef4444"/>
+                    <text x="350" y="80" fill="white" font-size="12" text-anchor="middle">C(7)</text>
+
+                    <circle cx="500" cy="75" r="20" fill="#0f172a"/>
+                    <text x="500" y="80" fill="white" font-size="12" text-anchor="middle">E</text>
+
+                    <path d="M 70 65 L 160 45" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                    <path d="M 70 85 L 160 105" stroke="#ef4444" stroke-width="3" fill="none" marker-end="url(#arrow-red)"/>
+                    <path d="M 200 45 L 330 65" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+                    <path d="M 200 105 L 330 85" stroke="#ef4444" stroke-width="3" fill="none" marker-end="url(#arrow-red)"/>
+                    <path d="M 370 75 L 480 75" stroke="#ef4444" stroke-width="3" fill="none" marker-end="url(#arrow-red)"/>
+
+                    <defs>
+                        <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+                        </marker>
+                    </defs>
+                </svg>
+                <div class="diagram-caption"><strong>임계 경로(Critical Path)</strong>: 여유 시간이 없는 가장 긴 경로 (위 예시에선 S-B-C-E = 17일). 이 경로가 지연되면 프로젝트 전체가 지연됨.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">💰 비용 산정 상세</div>
+                <ul>
+                    <li><strong>COCOMO</strong>: LOC 기반. Organic(5만 이하), Semi-detached(30만 이하), Embedded(30만 이상)로 구분.</li>
+                    <li><strong>기능 점수(FP)</strong>: 사용자 관점 기능 중심. 데이터 요소(ILF, EIF)와 트랜잭션 요소(EI, EO, EQ)로 측정.</li>
+                    <li><strong>팀 조직</strong>: 직능별 조직(전문성↑, 의사소통↓), 프로젝트별 조직(집중도↑, 인력낭비↑), 매트릭스 조직(둘의 절충).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Chapter 04 -->
+        <section id="ch4">
+            <h2 class="section-header">04. 요구사항 분석</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-title">🙋 요구사항 추출</div>
+                    <ul>
+                        <li><strong>인터뷰/설문</strong>: 이해관계자 직접 소통</li>
+                        <li><strong>브레인스토밍(JAD)</strong>: 집중 아이디어 도출</li>
+                        <li><strong>시나리오/사용자 스토리</strong>: 사용자 관점 서비스 기술</li>
+                        <li><strong>도메인 분석</strong>: 배경 지식 파악</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-title">✅ 요구사항 검증</div>
+                    <ul>
+                        <li><strong>리뷰(Walkthrough, Inspection)</strong>: 동료 및 전문가 검토</li>
+                        <li><strong>프로토타이핑</strong>: 견본품을 통한 확인</li>
+                        <li><strong>추적성 확인</strong>: 소스코드/테스트와의 연결</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="sub-title">2. 유스케이스 관계 (무조건 출제)</h3>
+            <div class="diagram-box">
+                <svg width="500" height="200" viewBox="0 0 500 200">
+                    <!-- Actor -->
+                    <circle cx="50" cy="80" r="10" fill="none" stroke="#0f172a" stroke-width="2"/>
+                    <path d="M 50 90 L 50 130 M 50 100 L 30 115 M 50 100 L 70 115 M 50 130 L 30 155 M 50 130 L 70 155" stroke="#0f172a" stroke-width="2"/>
+                    
+                    <!-- Usecases -->
+                    <ellipse cx="200" cy="100" rx="55" ry="25" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+                    <text x="200" y="105" text-anchor="middle" font-size="12" font-weight="bold">상품 결제</text>
+
+                    <ellipse cx="400" cy="60" rx="55" ry="25" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+                    <text x="400" y="65" text-anchor="middle" font-size="12">로그인</text>
+
+                    <ellipse cx="400" cy="140" rx="55" ry="25" fill="#fff1f2" stroke="#ef4444" stroke-width="2"/>
+                    <text x="400" y="145" text-anchor="middle" font-size="11">포인트 적립</text>
+
+                    <!-- arrows -->
+                    <path d="M 80 100 L 145 100" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+                    <path d="M 255 85 L 345 65" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,4" fill="none" marker-end="url(#arrow-blue)"/>
+                    <text x="300" y="65" fill="#3b82f6" font-size="10" font-weight="bold" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+                    
+                    <path d="M 345 135 L 255 115" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4" fill="none" marker-end="url(#arrow-red)"/>
+                    <text x="300" y="140" fill="#ef4444" font-size="10" font-weight="bold" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>
+
+                    <defs>
+                        <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/>
+                        </marker>
+                        <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+                        </marker>
+                    </defs>
+                </svg>
+                <div class="diagram-caption">
+                    <strong>포함(&lt;&lt;include&gt;&gt;)</strong>: 결제를 위해선 로그인이 반드시 선행되어야 함 (기본 &rarr; 필수)<br>
+                    <strong>확장(&lt;&lt;extend&gt;&gt;)</strong>: 결제 시 포인트 적립은 특정 조건(포인트 보유 등)에서만 발생 (선택 &rarr; 기본)
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 05 -->
+        <section id="ch5">
+            <h2 class="section-header">05. 요구 모델링 (UML)</h2>
+            <div class="card">
+                <div class="card-title">🔍 UML 다이어그램 종류</div>
+                <div class="table-container">
+                    <table>
+                        <tr>
+                            <th>관점</th>
+                            <th>다이어그램</th>
+                            <th>특징</th>
+                        </tr>
+                        <tr>
+                            <td><strong>정적(구조)</strong></td>
+                            <td>클래스, 객체</td>
+                            <td>시스템의 구조와 객체간의 관계</td>
+                        </tr>
+                        <tr>
+                            <td><strong>동적(행위)</strong></td>
+                            <td>시퀀스, 상태</td>
+                            <td>시간 흐름에 따른 상호작용 및 객체 상태 변화</td>
+                        </tr>
+                        <tr>
+                            <td><strong>제어(프로세스)</strong></td>
+                            <td>액티비티</td>
+                            <td>비즈니스 로직 및 처리 흐름</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <h3 class="sub-title">2. 클래스 간의 관계 (이미지로 암기)</h3>
+            <div class="diagram-box">
+                <svg width="600" height="220" viewBox="0 0 600 220">
+                    <!-- Generalization -->
+                    <rect x="50" y="20" width="80" height="40" fill="white" stroke="#0f172a" stroke-width="2"/>
+                    <text x="90" y="45" text-anchor="middle" font-size="11">Animal</text>
+                    <path d="M 90 90 L 90 60" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+                    <polygon points="90,60 84,72 96,72" fill="white" stroke="#0f172a" stroke-width="1.5"/>
+                    <rect x="50" y="90" width="80" height="40" fill="white" stroke="#0f172a" stroke-width="2"/>
+                    <text x="90" y="115" text-anchor="middle" font-size="11">Dog (상속)</text>
+
+                    <!-- Aggregation -->
+                    <rect x="200" y="20" width="80" height="40" fill="white" stroke="#0f172a" stroke-width="2"/>
+                    <text x="240" y="45" text-anchor="middle" font-size="11">University</text>
+                    <path d="M 240 60 L 255 68 L 240 76 L 225 68 Z" fill="white" stroke="#0f172a" stroke-width="1.5"/>
+                    <path d="M 240 76 L 240 90" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+                    <rect x="200" y="90" width="80" height="40" fill="white" stroke="#0f172a" stroke-width="2"/>
+                    <text x="240" y="115" text-anchor="middle" font-size="11">Student(집합)</text>
+
+                    <!-- Composition -->
+                    <rect x="350" y="20" width="80" height="40" fill="white" stroke="#0f172a" stroke-width="2"/>
+                    <text x="390" y="45" text-anchor="middle" font-size="11">Car</text>
+                    <path d="M 390 60 L 405 68 L 390 76 L 375 68 Z" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
+                    <path d="M 390 76 L 390 90" stroke="#0f172a" stroke-width="1.5" fill="none"/>
+                    <rect x="350" y="90" width="80" height="40" fill="white" stroke="#0f172a" stroke-width="2"/>
+                    <text x="390" y="115" text-anchor="middle" font-size="11">Engine(합성)</text>
+
+                    <!-- Dependency -->
+                    <rect x="500" y="20" width="80" height="40" fill="white" stroke="#0f172a" stroke-width="2"/>
+                    <text x="540" y="45" text-anchor="middle" font-size="11">Service</text>
+                    <path d="M 540 60 L 540 90" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,4" fill="none" marker-end="url(#arrow-dark)"/>
+                    <rect x="500" y="90" width="80" height="40" fill="white" stroke="#0f172a" stroke-width="2"/>
+                    <text x="540" y="115" text-anchor="middle" font-size="11">Helper(의존)</text>
+
+                    <defs>
+                        <marker id="arrow-dark" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+                        </marker>
+                    </defs>
+                </svg>
+                <div class="diagram-caption">
+                    <strong>집합(◇)</strong>: 전체가 없어져도 부분은 존재 가능 (대학-학생)<br>
+                    <strong>합성(◆)</strong>: 전체가 없어지면 부분도 소멸 (차-엔진)<br>
+                    <strong>의존(&dash;&dash;&gt;)</strong>: 일시적인 사용 관계 (파라미터 등)
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p><strong>© 2026 소프트웨어 공학 학습 지원 도구 - Junseung</strong></p>
+            <p>본 문서는 강의자료 5개를 통합하여 최적화한 커스텀 가이드입니다. 시험 대박 나세요!</p>
+        </footer>
+    </main>
+
+    <script>
+        // Smooth scrolling & Scroll Spy
+        const links = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            links.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
